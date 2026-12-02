@@ -33,3 +33,12 @@ Beide Funktionen, die Tankerkönig abfragen, brauchen dieselben Schritte: API-Sc
 
 ## alle_preise_abrufen mit type=all
 Zum Sammeln frage ich alle drei Sorten mit einer einzigen Anfrage ab (type=all), statt die Suche dreimal aufzurufen. Das spart zwei Drittel der Anfragen, und jeder Preis bleibt eindeutig seiner Sorte zugeordnet.
+
+## Zeitstempel in UTC
+UTC hat keine Zeitumstellung, die deutsche Zeit schon. Im Oktober gibt es die Stunde von 2 bis 3 Uhr zweimal, im März fehlt eine. In deutscher Zeit hätten dann zwei verschiedene Messungen denselben Zeitstempel, und der Preisverlauf wäre falsch. Umrechnen in deutsche Zeit kann ich beim Anzeigen.
+
+## Ungültige Preise überspringen
+Bietet eine Tankstelle eine Sorte nicht an, schickt Tankerkönig false oder null. False zählt in Python als Zahl 0 und wäre als Preis von 0,00 € gespeichert worden. Das hätte Durchschnitte und die spätere Vorhersage verfälscht. Deshalb prüft ist_gueltiger_preis, dass es eine echte Zahl ist, und schließt bool aus.
+
+## Ein Commit pro Durchlauf
+Alle Preise einer Messung werden mit einem einzigen session.commit() gespeichert statt einzeln. Das ist schneller und funktioniert als Transaktion: Bricht das Skript mittendrin ab, wird gar nichts gespeichert statt einer halben Messung.
