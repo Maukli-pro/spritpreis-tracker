@@ -27,3 +27,9 @@ Deshalb habe ich die Daten normalisiert: eine Tabelle tankstellen und eine Tabel
 ## 25 km Radius und 15 Minuten
 Tankerkönig liefert mit einer einzigen Anfrage alle Tankstellen im Umkreis von bis zu 25 km, mit allen drei Sorten. Eine Anfrage mit 25 km kostet genauso viel wie eine mit 15 km, deshalb nehme ich das Maximum. So ist fast ganz Berlin abgedeckt.
 Bei einer Messung alle 15 Minuten sind das nur 96 Anfragen am Tag. Die Auflösung reicht, um die typischen Preisschwankungen über den Tag zu erkennen, die ich später für die Vorhersage brauche. Orte außerhalb dieses Bereichs werden live auf Anfrage abgefragt.
+
+## Hilfsfunktion _anfrage_senden in tankerkoenig.py
+Beide Funktionen, die Tankerkönig abfragen, brauchen dieselben Schritte: API-Schlüssel ergänzen, Anfrage senden, Fehler prüfen. Diese Schritte stehen jetzt in einer gemeinsamen Hilfsfunktion statt doppelt im Code (Prinzip DRY). Ändert sich etwas daran, muss ich es nur an einer Stelle anpassen.
+
+## alle_preise_abrufen mit type=all
+Zum Sammeln frage ich alle drei Sorten mit einer einzigen Anfrage ab (type=all), statt die Suche dreimal aufzurufen. Das spart zwei Drittel der Anfragen, und jeder Preis bleibt eindeutig seiner Sorte zugeordnet.
